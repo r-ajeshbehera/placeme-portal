@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360">
+  <rect x="0" y="0" width="460" height="360" rx="22" fill="#eff6ff"/>
+  <!-- job card 1 -->
+  <rect x="40" y="40" width="230" height="86" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+  <rect x="58" y="58" width="44" height="44" rx="10" fill="#2563eb"/>
+  <text x="80" y="87" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">T</text>
+  <rect x="116" y="62" width="110" height="10" rx="5" fill="#1f2937"/>
+  <rect x="116" y="80" width="80" height="8" rx="4" fill="#9ca3af"/>
+  <rect x="116" y="94" width="56" height="16" rx="8" fill="#dcfce7"/>
+  <!-- job card 2 -->
+  <rect x="90" y="142" width="230" height="86" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+  <rect x="108" y="160" width="44" height="44" rx="10" fill="#f59e0b"/>
+  <text x="130" y="189" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">I</text>
+  <rect x="166" y="164" width="110" height="10" rx="5" fill="#1f2937"/>
+  <rect x="166" y="182" width="80" height="8" rx="4" fill="#9ca3af"/>
+  <rect x="166" y="196" width="56" height="16" rx="8" fill="#dbeafe"/>
+  <!-- job card 3 -->
+  <rect x="40" y="244" width="230" height="86" rx="12" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+  <rect x="58" y="262" width="44" height="44" rx="10" fill="#16a34a"/>
+  <text x="80" y="291" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#fff">W</text>
+  <rect x="116" y="266" width="110" height="10" rx="5" fill="#1f2937"/>
+  <rect x="116" y="284" width="80" height="8" rx="4" fill="#9ca3af"/>
+  <rect x="116" y="298" width="56" height="16" rx="8" fill="#fee2e2"/>
+  <!-- student -->
+  <circle cx="370" cy="120" r="34" fill="#fcd9b6"/>
+  <path d="M336 112 a34 34 0 0 1 68 0 q-34 -22 -68 0z" fill="#1f2937"/>
+  <path d="M312 300 v-70 a58 58 0 0 1 116 0 v70z" fill="#2563eb"/>
+  <rect x="350" y="230" width="40" height="70" fill="#ffffff" opacity="0.25"/>
+  <!-- tick badge -->
+  <circle cx="420" cy="62" r="20" fill="#16a34a"/>
+  <path d="M410 62 l7 7 l13 -14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

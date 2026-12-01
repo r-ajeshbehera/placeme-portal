@@ -1,0 +1,6 @@
+uploads/photos/*
+uploads/resumes/*
+!uploads/photos/index.html
+!uploads/resumes/index.html
+.DS_Store
+Thumbs.db
