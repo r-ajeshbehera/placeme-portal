@@ -4,6 +4,9 @@
 
 USE placeme_portal;
 
+-- make sure the announcements table has the sent_to column (older databases)
+ALTER TABLE announcements ADD COLUMN IF NOT EXISTS sent_to VARCHAR(100) DEFAULT 'All students' AFTER branch;
+
 -- remove all old data (child tables first) and reset ids
 DELETE FROM announcement_students;
 DELETE FROM announcements;
