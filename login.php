@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $conn->close();
 
         if ($user && password_verify($password, $user['password'])) {
+            session_regenerate_id(true);
             $_SESSION['id']    = $user['id'];
             $_SESSION['name']  = $user['name'];
             $_SESSION['role']  = $user['role'];

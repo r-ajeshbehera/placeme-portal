@@ -1,8 +1,6 @@
--- ============================================================
--- PlaceMe demo data: 1 admin, 20 students, 9 companies, 10 drives,
--- 48 applications, 6 announcements
--- admin: admin@placeme.com / admin123     students: <name>@gmail.com / 12345
--- ============================================================
+-- PlaceMe demo data
+-- 1 admin, 20 students, 9 companies, 10 drives, 48 applications, 6 announcements
+-- admin: admin@placeme.com / admin123, students: name@gmail.com / 12345
 
 USE placeme_portal;
 

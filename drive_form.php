@@ -63,6 +63,10 @@ try {
         $ps->bind_param("i", $id);
         $ps->execute();
         $d = $ps->get_result()->fetch_assoc();
+        if (!$d) {
+            header("location:admin_dashboard.php");
+            exit();
+        }
     }
     $rs = $conn->query("SELECT id, name FROM companies ORDER BY name");
     while ($c = $rs->fetch_assoc()) {

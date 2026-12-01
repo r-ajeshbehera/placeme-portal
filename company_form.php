@@ -32,6 +32,10 @@ try {
         $ps->bind_param("i", $id);
         $ps->execute();
         $c = $ps->get_result()->fetch_assoc();
+        if (!$c) {
+            header("location:companies.php");
+            exit();
+        }
         $name = $c['name']; $website = $c['website']; $location = $c['location']; $about = $c['about'];
     }
     $conn->close();

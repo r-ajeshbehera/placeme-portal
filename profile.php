@@ -22,6 +22,13 @@ try {
         $graduation   = trim($_POST['graduation']);
         $address      = trim($_POST['address']);
 
+        if (!preg_match('/^[6-9][0-9]{9}$/', $mobile) || $cgpa < 0 || $cgpa > 10) {
+            $msg = "Check mobile number (10 digits) and CGPA (0 to 10).";
+            $error = true;
+        }
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST' && !$error) {
         $ps = $conn->prepare("UPDATE users SET name=?, mobile=?, branch=?, cgpa=?, passing_year=?,
                               tenth=?, twelfth=?, graduation=?, address=? WHERE id=?");
         $ps->bind_param("sssdissssi", $name, $mobile, $branch, $cgpa, $passing_year,

@@ -23,6 +23,9 @@ try {
             if (!isset($_POST['app_ids'])) {
                 $msg = "Please tick at least one student.";
                 $error = true;
+            } else if (!in_array($_POST['new_status'], $STATUSES)) {
+                $msg = "Please choose a valid status.";
+                $error = true;
             } else {
                 $new_status = $_POST['new_status'];
                 $ps = $conn->prepare("UPDATE applications SET status = ? WHERE id = ? AND drive_id = ?");

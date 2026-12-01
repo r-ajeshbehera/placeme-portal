@@ -9,6 +9,7 @@ $id = isset($_GET['id']) ? $_GET['id'] : 0;
 $msg = "";
 $error = false;
 $notices = [];
+$my_app = null;
 
 try {
     $conn = get_connection();
@@ -29,9 +30,18 @@ try {
     }
     $eligible = is_eligible($me['cgpa'], $me['branch'], $drive);
 
+    // my application (if applied)
+    $ps = $conn->prepare("SELECT * FROM applications WHERE drive_id = ? AND student_id = ?");
+    $ps->bind_param("ii", $id, $sid);
+    $ps->execute();
+    $my_app = $ps->get_result()->fetch_assoc();
+
     // apply button pressed
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        if (!$eligible) {
+        if ($my_app) {
+            $msg = "You have already applied for this drive.";
+            $error = true;
+        } else if (!$eligible) {
             $msg = "You are not eligible for this drive.";
             $error = true;
         } else if ($drive['status'] != "Ongoing" || date("Y-m-d") > $drive['last_date']) {
@@ -46,7 +56,7 @@ try {
         }
     }
 
-    // my application (if applied)
+    // read again after applying
     $ps = $conn->prepare("SELECT * FROM applications WHERE drive_id = ? AND student_id = ?");
     $ps->bind_param("ii", $id, $sid);
     $ps->execute();
@@ -129,10 +139,12 @@ include_once "header.php";
                         <p>Applied on <?php echo date("d M Y", strtotime($my_app['applied_on'])); ?></p>
                         <p>Current Status:<br>
                            <span class="badge <?php echo status_class($my_app['status']); ?>"><?php echo e($my_app['status']); ?></span></p>
-                    <?php } else if ($eligible && $drive['status'] == "Ongoing") { ?>
+                    <?php } else if ($eligible && $drive['status'] == "Ongoing" && date("Y-m-d") <= $drive['last_date']) { ?>
                         <form action="drive_view.php?id=<?php echo $id; ?>" method="post">
                             <input type="submit" class="btn" value="Apply Now">
                         </form>
+                    <?php } else if ($drive['status'] != "Ongoing" || date("Y-m-d") > $drive['last_date']) { ?>
+                        <p class="muted">This drive is closed for applications.</p>
                     <?php } ?>
                 </div>
 

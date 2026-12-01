@@ -13,8 +13,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $cgpa     = $_POST['cgpa'];
     $password = $_POST['password'];
 
-    if (strlen($mobile) != 10) {
+    if (!preg_match('/^[6-9][0-9]{9}$/', $mobile)) {
         $msg = "Mobile number must be 10 digits.";
+        $error = true;
+    } else if (!preg_match('/^[a-zA-Z0-9._]+@gmail\.com$/', $email)) {
+        $msg = "Please enter a valid Gmail ID.";
+        $error = true;
+    } else if (!in_array($branch, $BRANCHES)) {
+        $msg = "Please select your branch.";
+        $error = true;
+    } else if (strlen($password) < 5) {
+        $msg = "Password must have at least 5 characters.";
         $error = true;
     } else if ($cgpa < 0 || $cgpa > 10) {
         $msg = "CGPA must be between 0 and 10.";
