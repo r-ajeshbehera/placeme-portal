@@ -4,15 +4,18 @@
 
 USE placeme_portal;
 
--- remove all old data and reset ids
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE announcement_students;
-TRUNCATE TABLE announcements;
-TRUNCATE TABLE applications;
-TRUNCATE TABLE drives;
-TRUNCATE TABLE companies;
-TRUNCATE TABLE users;
-SET FOREIGN_KEY_CHECKS = 1;
+-- remove all old data (child tables first) and reset ids
+DELETE FROM announcement_students;
+DELETE FROM announcements;
+DELETE FROM applications;
+DELETE FROM drives;
+DELETE FROM companies;
+DELETE FROM users;
+ALTER TABLE announcements AUTO_INCREMENT = 1;
+ALTER TABLE applications AUTO_INCREMENT = 1;
+ALTER TABLE drives AUTO_INCREMENT = 1;
+ALTER TABLE companies AUTO_INCREMENT = 1;
+ALTER TABLE users AUTO_INCREMENT = 1;
 
 -- users (id 1 = admin, 2 to 21 = students)
 INSERT INTO users (id, name, email, mobile, password, role, branch, cgpa, passing_year, tenth, twelfth, graduation, address) VALUES
