@@ -46,6 +46,8 @@ Security: passwords stored with `password_hash()`, all queries use prepared stat
 | Admin | admin@placeme.com | admin123 |
 | Student | rajesh@gmail.com | 12345 |
 
+Demo data: 20 students, 9 companies, 10 drives, 48 applications in every round and 6 announcements. Import `demo_data.sql` any time to reset the data.
+
 ## Project Structure
 
 ```
@@ -57,7 +59,7 @@ announcements.php, export.php                       admin pages
 config.php, functions.php, header.php, footer.php   common files
 student_check.php, admin_check.php                  session and role check
 style.css, script.js                                design and client-side scripts
-placeme_portal.sql, update_v2.sql                   database
+placeme_portal.sql, demo_data.sql, update_v2.sql    database
 docs/                                               project report, presentation, diagrams
 screenshots/                                        screenshots of every page
 ```
